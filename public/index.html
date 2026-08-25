@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureID | IAM Authentication</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="layout">
+        <!-- Branding Panel (Hidden on Mobile) -->
+        <div class="branding">
+            <div class="branding-content">
+                <h1>SecureID</h1>
+                <p>Enterprise Identity & Access Management</p>
+                <div class="branding-visual"></div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content">
+            <div class="card" id="app-card">
+                
+                <!-- View: Login Credentials -->
+                <div id="view-login" class="view active">
+                    <h2>Sign In</h2>
+                    <p class="subtitle">Welcome back to SecureID</p>
+                    <form id="form-login">
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" required placeholder="you@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required placeholder="••••••••">
+                        </div>
+                        <div id="login-error" class="error-msg"></div>
+                        <button type="submit" class="btn-primary" id="btn-login-submit">Sign In</button>
+                    </form>
+                    <p class="footer-link">Don't have an account? <a href="#" id="link-to-register">Register here</a></p>
+                </div>
+
+                <!-- View: Registration Details -->
+                <div id="view-register" class="view">
+                    <h2>Create Account</h2>
+                    <p class="subtitle">Join SecureID IAM</p>
+                    <form id="form-register">
+                        <div class="form-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" required placeholder="Jane Doe">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" required placeholder="jane@company.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" required placeholder="••••••••">
+                            <ul class="password-checklist">
+                                <li id="check-length">At least 8 characters</li>
+                                <li id="check-number">Contains a number</li>
+                                <li id="check-special">Contains a special character</li>
+                            </ul>
+                        </div>
+                        <div id="reg-error" class="error-msg"></div>
+                        <button type="submit" class="btn-primary" id="btn-reg-submit" disabled>Create Account</button>
+                    </form>
+                    <p class="footer-link">Already have an account? <a href="#" id="link-to-login">Sign in</a></p>
+                </div>
+
+                <!-- View: OTP Verification (Used for Email, SMS, Login MFA) -->
+                <div id="view-otp" class="view">
+                    <h2 id="otp-title">Verify Email</h2>
+                    <p class="subtitle" id="otp-subtitle">We sent a 6-digit code to your email.</p>
+                    <div class="otp-timer" id="otp-timer">Expires in: <span>02:45</span></div>
+                    
+                    <form id="form-otp">
+                        <div class="otp-inputs" id="otp-input-group">
+                            <input type="text" maxlength="1" class="otp-box" required autofocus>
+                            <input type="text" maxlength="1" class="otp-box" required>
+                            <input type="text" maxlength="1" class="otp-box" required>
+                            <input type="text" maxlength="1" class="otp-box" required>
+                            <input type="text" maxlength="1" class="otp-box" required>
+                            <input type="text" maxlength="1" class="otp-box" required>
+                        </div>
+                        <div id="otp-error" class="error-msg"></div>
+                        <button type="submit" class="btn-primary" id="btn-otp-submit">Verify</button>
+                    </form>
+                    <button id="btn-otp-resend" class="btn-secondary" disabled>Resend Code (Wait 00:30)</button>
+                </div>
+
+                <!-- View: Setup MFA Selection (During Registration) -->
+                <div id="view-setup-mfa" class="view">
+                    <h2>Setup MFA</h2>
+                    <p class="subtitle">Secure your account with Multi-Factor Authentication.</p>
+                    <div class="mfa-options">
+                        <div class="mfa-option" data-method="totp">
+                            <h3>Authenticator App</h3>
+                            <p>Google Authenticator, Authy, etc.</p>
+                        </div>
+                        <div class="mfa-option" data-method="sms">
+                            <h3>SMS Text Message</h3>
+                            <p>Receive codes via text.</p>
+                        </div>
+                    </div>
+                    <div id="mfa-setup-area" style="display: none; margin-top: 20px;">
+                        <!-- Content injected by JS -->
+                    </div>
+                    <div id="mfa-setup-error" class="error-msg"></div>
+                    <button class="btn-primary" id="btn-complete-mfa-setup" style="display: none; margin-top: 20px;">Complete Setup</button>
+                </div>
+
+                <!-- View: Dashboard -->
+                <div id="view-dashboard" class="view">
+                    <h2>Dashboard</h2>
+                    <div class="dashboard-card">
+                        <h3>Profile</h3>
+                        <p><strong>Name:</strong> <span id="dash-name"></span></p>
+                        <p><strong>Email:</strong> <span id="dash-email"></span></p>
+                        <p><strong>MFA:</strong> <span id="dash-mfa"></span></p>
+                    </div>
+                    <div class="dashboard-actions">
+                        <button class="btn-secondary" id="btn-test-jwt">Test API Token (JWT)</button>
+                        <pre id="jwt-result" style="display: none;"></pre>
+                        <button class="btn-danger" id="btn-logout" style="margin-top: 10px;">Logout</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="/app.js"></script>
+</body>
+</html>
